@@ -10,41 +10,45 @@ The application currently includes a basic interface for browsing different medi
 
 ## Running Locally
 
-The frontend and backend run independently and require separate terminals.
+### Prerequisites
+
+Install [Git](https://git-scm.com/downloads), the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), and [Node.js](https://nodejs.org/) with npm. The locked Vite version requires Node 20.19 or newer within 20.x, or 22.12 or newer. The SDK includes ASP.NET Core.
+
+Open a new terminal and check `git --version`, `dotnet --list-sdks`, `node --version`, and `npm --version`. The SDK list should include 10.0.
+
+Clone the repository:
+
+```sh
+git clone https://github.com/brookewilkinson173-droid/Media_Library_Project.git
+cd Media_Library_Project
+```
+
+The commands below work in Windows PowerShell and macOS Terminal. Run the backend and frontend in separate terminals.
 
 ### Backend
 
-Navigate to the ASP.NET backend project directory and run:
+From the repository root, start the backend:
 
-```bash
+```sh
+cd Media_Library_Project/Backend
 dotnet run --launch-profile https
 ```
 
-The backend currently runs locally at:
+`dotnet run` restores the project's NuGet dependencies. The HTTPS profile listens at `https://localhost:7061`, which is also the target of the Vite `/api` proxy.
 
-`https://localhost:7061`
+If the browser does not trust the local HTTPS certificate, run `dotnet dev-certs https --trust` and follow the OS prompt. On macOS this may ask for Keychain authorization; on Windows it asks to trust the certificate.
 
 ### Frontend
 
-Navigate to the React frontend directory containing \`package.json\` and run:
+In a second terminal, from the repository root:
 
-```bash
+```sh
+cd Media_Library_Project
+npm ci
 npm run dev
 ```
 
-The frontend should be available at:
-
-`http://localhost:5173`
-
-### Development Notes
-
-- Both applications must be running for frontend API requests to work.
-- ASP.NET CORS is configured to allow requests from the local Vite development server.
-- The ASP.NET HTTPS development certificate may need to be trusted locally:
-
-```bash
-dotnet dev-certs https --trust
-```
+Open the local URL printed by Vite (normally `http://localhost:5173`) and keep both terminals running. If an API request fails, check that the backend is listening on port 7061 and that the proxy target in `vite.config.js` matches it. For direct browser requests to the backend, the CORS policy in `Backend/Program.cs` allows `http://localhost:5173`.
 
 ## API Endpoints
 
